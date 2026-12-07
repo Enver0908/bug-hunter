@@ -38,7 +38,7 @@ SISTEM/
 2. In a new chat, paste:
 
 ```
-PUSULA başlat: <project> / <area>
+PUSULA start: <project> / <area>
 Read SISTEM/BASLAT.md, SISTEM/OZET.md and SISTEM/KILAVUZ.md first, then follow the protocol.
 Do not assume; apply what the files say. If a rule is missing, conflicting, or scope is unclear, stop and ask.
 ```
