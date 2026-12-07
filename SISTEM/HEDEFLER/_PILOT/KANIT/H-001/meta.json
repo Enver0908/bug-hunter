@@ -1,0 +1,21 @@
+﻿{
+    "hypothesis":  "H-001",
+    "commit":  "local-synthetic-v1",
+    "chain":  "none",
+    "fork_block":  0,
+    "command":  "node KANIT/H-001/poc.js",
+    "tool_versions":  {
+                          "os":  "Windows",
+                          "node":  "v22.16.0"
+                      },
+    "outputs":  {
+                    "attacker_gain":  "10",
+                    "victim_shortfall":  "10",
+                    "vault_total":  "90"
+                },
+    "sha256":  {
+                   "poc":  "03c0b33f742f172331a3eb2c656c6d7ab53fae9cccb65e058dfd0bc5e376b4aa",
+                   "run_log":  "9b9b9df16358181f21a85b247efe493b69a735f64570efd41d1585ce2f33f668"
+               },
+    "created_at":  "2026-12-06T06:17:45.3700765+03:00"
+}

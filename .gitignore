@@ -1,0 +1,24 @@
+# Dependencies and build outputs
+**/node_modules/
+**/dist/
+**/build/
+
+# Active target workspaces (system repo includes only _ORNEK and _PILOT)
+SISTEM/HEDEFLER/*
+!SISTEM/HEDEFLER/_ORNEK/
+!SISTEM/HEDEFLER/_PILOT/
+
+# Archives
+*.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem

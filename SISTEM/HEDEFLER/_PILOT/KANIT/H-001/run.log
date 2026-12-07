@@ -1,0 +1,7 @@
+attacker deposited: 10
+attacker received: 20
+attacker gain: 10
+victim claim: 100
+vault total: 90
+victim shortfall: 10
+PASS: H-001 verified
