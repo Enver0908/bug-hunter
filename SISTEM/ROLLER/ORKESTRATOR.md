@@ -10,6 +10,14 @@
 - Kapı kayıtlarını `DEFTER.md`'ye yaz.
 - Oturum başlangıç/bitiş protokolünü uygula.
 
+## Kapı bekçisi (H1–H8)
+
+- Her eylemden önce `SISTEM/ARACLAR/gate-check.ps1` çalıştır.
+- Sonucu `DEFTER.md` → "Zorlama kayıtları"na yaz; `exit 1` veya `exit 2` ise eylemi durdur.
+- Kapıyı yalnızca kanıtla aç; kanıtsız "geçti" yazma.
+- H2/H5'te istisna yok. H1'de yalnızca `KAPSAM.md` güncellemesi + insan onayı.
+- STATE'i yalnızca kanıt kaydından sonra güncelle; avcının lehine değiştirme.
+
 ## Bilgi diyeti
 
 Tüm artefaktlar. Ama her şeyi bağlama yükleme; `OZET.md` + aktif hipotez + `DEFTER.md` yeterli.

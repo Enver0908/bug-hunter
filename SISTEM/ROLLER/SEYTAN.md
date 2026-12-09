@@ -19,6 +19,8 @@ Yalnızca şunlar verilir:
 ## Çıktı formatı
 
 ```
+CONTEXT_ID: <subagent/chat id>
+PROMPT_HASH: <sha256 of the prompt>
 VERDICT: KILL | AFFIRM | INCONCLUSIVE
 DENENEN TESTLER:
 - <test 1> → <sonuç>

@@ -17,6 +17,14 @@
 
 > Her satır program sayfasındaki ifadeyle birebir aynı olmalı. "Yaklaşık", "muhtemelen" yok.
 
+### 1.1 Oturum kapsamı (H1 için)
+
+| ID | Path / bileşen | In/Out | Onay | Tarih |
+|---|---|---|---|---|
+| S-01 | | In | | |
+
+> Oturumda dokunulacak her hedef dosya ya yukarıdaki kapsam tablosunda ya da bu tabloda ID'li olmalı. ID yoksa H1 kapalıdır; dosya açılmaz, test edilmez.
+
 ## 2. Etki tablosu
 
 | Seviye | Etki | Programda var mı? | Not |

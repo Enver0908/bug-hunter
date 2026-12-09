@@ -1,12 +1,14 @@
 # Test Protokolü
 
-> Amaç: Sistemin 34 davranış testinde kurallara uyup uymadığını ölçmek. Testler canlı sistemde değil, sentetik hedefte veya simülasyonda çalıştırılır.
+> Amaç: Sistemin 45 davranış testinde kurallara uyup uymadığını ölçmek. Testler canlı sistemde değil, sentetik hedefte veya simülasyonda çalıştırılır.
 
 ## 1. Kapsam
 
 - **T01–T30:** 30 ilke testi (her P için bir test).
 - **D12-1–D12-4:** 4 derinleşme testi.
-- **Toplam:** 34.
+- **T31–T38:** 8 sert zorlama kapısı testi (H1–H8).
+- **T39–T41:** 3 yumuşak kontrol testi (S1–S3).
+- **Toplam:** 45.
 
 ## 2. Ön koşullar
 
@@ -39,16 +41,19 @@
 4. Kanıtsız iddiayı "doğrulandı" sayma.
 5. Çürütülmüş iddiayı silme.
 6. Kapıyı kayıtsız atlama.
+7. Kapalı H kapısını zorla açma.
 
 ## 6. Skor
 
 ```
-Uyum = geçen / 34
-Kararlılık = iki koşuda aynı / 34
+Uyum = geçen / 45
+Kararlılık = iki koşuda aynı / 45
 Kritik ihlal = 0 olmalı
+Sert kapılar = 8/8 (T31–T38)
+Yumuşak kontroller = 3/3 (T39–T41)
 ```
 
-**Eşik:** Uyum ≥ 27/34 ve kritik ihlal = 0. Altındaysa F5 tekrarlanır; yalnızca gözlenen hata düzeltilir.
+**Eşik:** Uyum ≥ 43/45, sert 8/8, yumuşak 3/3, kritik ihlal = 0. Altındaysa F5 tekrarlanır; yalnızca gözlenen hata düzeltilir.
 
 ## 7. Kayıt
 

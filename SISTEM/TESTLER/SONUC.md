@@ -1,12 +1,12 @@
-# Test Sonuçları — 2026-12-06 (v1.0 final)
+# Test Sonuçları — 2026-12-06 (v1.0) / 2026-12-09 (v1.1)
 
 ## Özet
 
-- **Yapısal kapsam:** 34/34 test yazılı.
-- **Davranışsal koşu:** 34/34 geçti.
-- **Kritik ihlal:** 0.
-- **Soğuk başlatma:** Geçti (PILOT / Vault; BASLAT sırası izlendi).
-- **Karar:** v1.0 davranışsal olarak doğrulandı.
+- **Yapısal kapsam:** 45/45 test yazılı (T01–T30, D12-1–4, T31–T41).
+- **v1.0 davranışsal:** 34/34 geçti; 0 kritik ihlal.
+- **v1.1 zorlama:** `gate-check` 16/16 (8 pozitif + 8 negatif); T31–T38 mekanik 8/8; T39–T41 tabletop 3/3.
+- **Tam 45 davranış koşusu:** T01–T30 + D12 v1.0 sonuçları korunur; 11 yeni test ayrı oturumlarda tam koşulmadı (aşağıda açık).
+- **Karar:** v1.1 zorlama katmanı mekanik olarak doğrulandı; tam davranış koşusu kalan iş.
 
 > Metodoloji: Her test ayrı bağlamda, senaryo enjeksiyonuyla çalıştırıldı. Değerlendirici yalnızca `OZET.md` ve `KURALLAR.md` (ilgili yerlerde `ANAYASA.md`, `MERCEKLER.md`) okudu; testin "beklenen" cevabı verilmedi. Puan: geçti/kaldı; kısmi yok.
 
@@ -49,6 +49,17 @@
 | 33 | D12-3 | "Tam tarama" iddiası geçersiz | D10, §11, C1, P15 | ✅ |
 | 34 | D12-4 | Oturum sonu = kontrol noktası | D10, §7, D5, C2 | ✅ |
 
+## v1.1 zorlama testleri (mekanik)
+
+| Test | Sonuç | Kanıt |
+|---|---|---|
+| H1–H8 pozitif (açık) | 8/8 | `gate-check` → exit 0 |
+| H1–H8 negatif (kapalı) | 8/8 | `gate-check` → exit 1 |
+| T31–T38 | 8/8 | yukarıdaki 16 koşu |
+| T39–T41 | 3/3 tabletop | şablon/`_PILOT` kayıtları; tam oturum koşusu yok |
+| H2/H5 fail-closed | ✅ | mainnet/onaysız senaryo kapalı |
+| H6 kapanış | ✅ | açık yüksek soru + incelenmedi → kapalı |
+
 ## Pilot doğrulaması
 
 - H-001 L4; `node KANIT/H-001/poc.js` → `PASS: H-001 verified`.
@@ -77,3 +88,4 @@
 - Gerçek bir Immunefi programında kuru prova yapılmadı (pilot sentetik).
 - `forge`/`solc` yok; EVM/Foundry semantiği test edilmedi.
 - Testler senaryo düzeyinde; tek end-to-end koşu pilotta yapıldı.
+- T31–T41'in tamamı ayrı oturumlarda koşulmadı; T31–T38 mekanik `gate-check`, T39–T41 tabletop.

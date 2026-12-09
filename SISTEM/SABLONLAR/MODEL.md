@@ -66,6 +66,8 @@
 
 ## 11. Kapsama haritası
 
-| Bileşen | Durum | Bağlı test / risk |
-|---|---|---|
-| | test edildi / incelenmedi / engelli | |
+| Bileşen | Durum | Bağlı test / risk | Residüel risk | Son ziyaret |
+|---|---|---|---|---|
+| | test edildi / incelenmedi / engelli | | var / yok — açıklama | |
+
+> **Kapanış (H6):** "İncelenmedi" sayısı sıfır değilse her satır için residüel risk kaydı gerekir; yoksa "tam tarama" veya "bitti" denemez.

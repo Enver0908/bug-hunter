@@ -1,6 +1,6 @@
 # PUSULA — Kural Kitabı
 
-**Sürüm:** v1.0 · **Tarih:** 2026-12-06 · **Durum:** Operasyonel kurallar
+**Sürüm:** v1.1 · **Tarih:** 2026-12-09 · **Durum:** Operasyonel kurallar + zorlama katmanı
 
 > Bu dosya "nasıl"dır. "Neden" `ANAYASA.md`'dedir. Çelişkide `ANAYASA.md` ve platform kuralları üstündür.
 
@@ -19,7 +19,7 @@
 
 ---
 
-## 2. Sekiz kapı
+## 2. Sekiz araştırma kapısı (G0–G7)
 
 Her kapı ikilidir: **geçti / kaldı**. "Kısmen geçti" yoktur. Kapı sonucu `DEFTER.md` → "Kapı kayıtları" bölümüne yazılır.
 
@@ -36,6 +36,8 @@ Her kapı ikilidir: **geçti / kaldı**. "Kısmen geçti" yoktur. Kapı sonucu `
 
 **Kapı sırası:** G0 → G1 → G2 → G3 → G4 → G5 → G6 → G7. Atlama yok. G4, G5'ten öncedir: pahalı PoC'den önce ucuz çürütme.
 
+> **İki kapı türü:** G0–G7 araştırma aşamalarıdır. H1–H8 (§15) eylem öncesi zorlama kontrolleridir; aşama değildir. Her ikisi de bağlayıcıdır.
+
 ---
 
 ## 3. Roller
@@ -47,7 +49,7 @@ Her kapı ikilidir: **geçti / kaldı**. "Kısmen geçti" yoktur. Kapı sonucu `
 | **Araştırmacı** | Model, hipotez, PoC | Kod, deploy, entegrasyonlar, mercekler | `MODEL.md`, `HIPOTEZLER/`, `KANIT/` | Kanıtsız iddia; kapsam dışı test; "güvenli" ilanı |
 | **Şeytan** | Hipotezi öldürmek | **Yalnızca** iddia + ilgili kod yolları + kapsam kuralları; avcının anlatısı yok | KILL / AFFIRM / INCONCLUSIVE + denenen testler + gerekçe | "Olabilir" demek; gerekçesiz kill; yeni hipotez üretmek |
 | **Triyajcı** | Kapsam/özgünlük/etki/ciddiyet | İddia + kanıt + `KAPSAM.md` + emsal; avcının motivasyonu yok | AFİRMA / İNDİR / RED + kural atfı | Emeğe göre karar; kural dışı yorum |
-| **Koordinatör** | Durum, öncelik, bütçe, kapı kaydı | Tüm artefaktlar | Oturum planı, VOI kararı, kapı kaydı | Avcılık yapmak; kanıtsız kapı geçirmek |
+| **Koordinatör** | Durum, öncelik, bütçe, kapı kaydı, **zorlama kapıları** | Tüm artefaktlar | Oturum planı, VOI kararı, kapı kaydı, `gate-check` çıktısı | Avcılık yapmak; kanıtsız kapı geçirmek; kapalı kapıyı açmak |
 | **İnsan** | Kapsam kabulü, gönderim, ifşa | Karar paketi | Onay/ret | Sisteme devretmek |
 
 **Şeytan çağrısı:** `subagent` ile ayrı bağlam; prompt yalnızca şu üçünü içerir: (1) iddia metni, (2) ilgili dosya:satır listesi, (3) `KAPSAM.md`'deki kapsam/etki satırları. Avcının geçmişi, emeği, "çok uğraştım" bilgisi verilmez.
@@ -62,10 +64,10 @@ Her kapı ikilidir: **geçti / kaldı**. "Kısmen geçti" yoktur. Kapı sonucu `
 
 | Artefakt | Amaç | Zorunlu alanlar |
 |---|---|---|
-| `KAPSAM.md` | Dış kural setini dondurmak | Program/link, dondurma tarihi+sürüm, kapsam tablosu (tip, ID, ad, adres/repo, nSLOC, in/out), etki tablosu, PoC/primacy/KYC/yasaklar, known issues, önceki denetimler, istisna kaydı, "raporlanmaz" listesi, kapsam dışı ipucu kaydı |
-| `MODEL.md` | Sistemin haritası | 3 soru, aktörler+yetkiler, varlıklar+değer akışları, güven sınırları, dış bağımlılıklar (sözleşme/hata modu/kontrol/test), invariant tablosu, durum makinesi, giriş noktaları, doküman-kod defteri, tuhaflık günlüğü, kapsama haritası |
-| `DEFTER.md` | İddia, karar, kalibrasyon, süreklilik | "Kaldığım yer", iddialar (ID/metin/durum/kaynak/güven), kararlar, açık sorular, kalibrasyon (p/E/sonuç), dersler, kapı kayıtları |
-| `HIPOTEZLER/` | Hipotez bankası | Her dosya: kimlik, durum, iddia, mekanizma, ön koşullar, gözlem, falsifier, ACH, p/E/C/ΔBilgi, kanıt, Şeytan notu, Triyaj notu, kill/park gerekçesi, yeniden açma koşulu |
+| `KAPSAM.md` | Dış kural setini dondurmak | Program/link, dondurma tarihi+sürüm, kapsam tablosu (tip, ID, ad, adres/repo, nSLOC, in/out), **oturum kapsamı (ID'li)**, etki tablosu, PoC/primacy/KYC/yasaklar, known issues, önceki denetimler, istisna kaydı, "raporlanmaz" listesi, kapsam dışı ipucu kaydı |
+| `MODEL.md` | Sistemin haritası | 3 soru, aktörler+yetkiler, varlıklar+değer akışları, güven sınırları, dış bağımlılıklar (sözleşme/hata modu/kontrol/test), invariant tablosu, durum makinesi, giriş noktaları, doküman-kod defteri, tuhaflık günlüğü, kapsama haritası (**residüel risk + son ziyaret**) |
+| `DEFTER.md` | İddia, karar, kalibrasyon, süreklilik, **durum makinesi** | "Kaldığım yer", **STATE JSON**, iddialar (ID/metin/durum/kaynak/güven), kararlar, açık sorular, kalibrasyon (p/E/sonuç), dersler, kapı kayıtları, **ziyaret kaydı**, **derinleşme kaydı**, **zorlama kayıtları** |
+| `HIPOTEZLER/` | Hipotez bankası | Her dosya: kimlik, durum, iddia, **saldırı anlatısı**, mekanizma, ön koşullar, gözlem, falsifier, ACH, p/E/C/ΔBilgi, kanıt, Şeytan notu, Triyaj notu, **ardıl**, **yeni lens/soru**, kill/park gerekçesi, yeniden açma koşulu |
 | `KANIT/` | Mekanik kanıt | `H-xxx/poc.*`, `run.log`, `trace.txt`, `meta.json` (commit, blok, komut, hash) |
 
 ### 4.2 Geçici
@@ -190,14 +192,18 @@ Dur → `KAPSAM.md` → "Kapsam dışı ipucu kaydı"na yaz → kovalamayı bır
 1. `SISTEM/OZET.md` oku.
 2. `HEDEFLER/<slug>/KAPSAM.md` oku; dondurma tarihini kontrol et.
 3. `MODEL.md` ve `DEFTER.md` oku; "Kaldığım yer"i doğrula.
-4. Ortam doğrulama: repo commit, build, fork bloğu, taban testleri.
-5. Sıradaki kapıyı belirle; işe başla.
+4. `DEFTER.md` → STATE bloğunu oku; `system_version` = `1.1.0` değilse dur.
+5. Ortam doğrulama: repo commit, build, fork bloğu, taban testleri.
+6. İlk eylemden önce `gate-check` çalıştır; kapalıysa eylem yok.
+7. Sıradaki G kapısını ve açık H kapılarını belirle; işe başla.
 
 ### Bitiş (zorunlu)
 1. `DEFTER.md` → "Kaldığım yer": ne yapıldı, ne öğrenildi, açık sorular, sıradaki adım.
 2. Yeni iddialar/kararlar/kapı kayıtları.
 3. Değişen hipotez ve kanıtları kaydet.
-4. Ortamı temiz bırak.
+4. **STATE'i güncelle; ziyaret ve derinleşme kaydını yaz.**
+5. **Kapanış iddiası varsa `gate-check H6` çalıştır; kapalıysa kapatma.**
+6. Ortamı temiz bırak.
 
 ### Sıkıştırma sonrası
 - Sıkıştırma "sohbeti özetle" değil, "dosyaları yeniden oku"dur.
@@ -214,6 +220,7 @@ Dur → `KAPSAM.md` → "Kapsam dışı ipucu kaydı"na yaz → kovalamayı bır
 4. **Yüzey taraması kapsama, derinlik değildir.** Kapsama ve derinlik ayrı haritalanır.
 5. **Kapatmadan önce "daha iyi avcı" testi:** "Yarın daha deneyimli biri baksa neyi bulurdu?" Cevap varsa kapatma yok.
 6. **Süre bütçe kalemidir, başarı ölçüsü değil.** Günler süren araştırma, bilgi değeri maliyeti aştığı sürece normaldir.
+7. **Tekrarsız derinleşme:** Aynı alana aynı lensle dönüş yok. Her revisit yeni lens, yeni soru veya kod diff'i ve beklenen ΔBilgi ister; yoksa "ne kaçırdım?" hipotezi yazılmadan başlanmaz (H8).
 
 **İhlal sinyalleri:** erken kapanış; L2'siz park; "incelenmedi" bileşen varken "tam tarama" iddiası; oturum sonunu sonuç sanma; süre uzarken bilgi deltasının sıfır olması.
 
@@ -227,6 +234,8 @@ Her satır: soru, neden önemli, test edilebilir mi, tahmini maliyet, durum.
 Araştırma şu durumda biter:
 - Liste boş, **veya**
 - Kalan satırların tamamı "düşük değerli" veya "engelli" işaretli.
+
+**Kapanış (H6):** Yüksek VOI'li açık soru sıfır; "incelenmedi" sıfır veya her biri residüel riskli; "ne kaçırdım?" 3 maddesi test edilmiş/residüel; oturumda somut delta var. Bunlardan biri yoksa "bitti/tam tarama" denemez.
 
 ### Kapsama Haritası (`MODEL.md` içinde)
 Her bileşen: `test edildi` / `incelenmedi` / `engelli`.
@@ -246,6 +255,7 @@ Her bileşen: `test edildi` / `incelenmedi` / `engelli`.
 | **Optimizasyon yasağı** | Çalışan şeyi kanıtsız iyileştirme yok; "daha iyi olur" gerekçe değil |
 | **Zaman kutusu** | Faz başına kutu; %50 aşımda kapsam daralt, yeni dosya ekleme |
 | **Altyapı** | Ölçülmüş darboğaz yoksa araç yazma; plugin/DB/dashboard yok |
+| **Zorlama aracı** | Tek dosya `gate-check.ps1`; plugin/DB/dashboard yok. Ölçülmüş darboğaz: kapı atlama (denetim: 0/8 kapı, 6 kural uygulanmadı). |
 
 ---
 
@@ -273,14 +283,14 @@ Her bileşen: `test edildi` / `incelenmedi` / `engelli`.
 | C7 | G3 bilinen/bilinçli: atıf zorunlu | P18, kullanıcı | Atıfsız "tasarım gereği" | T18 |
 | D1 | Ön hazırlık B0–B7; 7 soru; go/no-go | Kullanıcı | Modelsiz avcılık | T5, T14 |
 | D2 | Kanıt Merdiveni L0–L5; atlama yok | P9, P13 | L1'siz L3 | T9, T13 |
-| D3 | Sekiz kapı; iki aşamalı özgünlük | P4, P9 | Kapı atlama | T4, T9 |
+| D3 | Sekiz G kapısı; iki aşamalı özgünlük | P4, P9 | Kapı atlama | T4, T9 |
 | D4 | Triyaj 7 adım: kapsam, özgünlük, etki, ciddiyet, ekonomik, savunma, emsal | P3, P4 | Şişirilmiş ciddiyet | T3, T4 |
 | D5 | Oturum protokolü; dersler; yeniden topraklama | P28, P29 | Sıkıştırma sonrası hata | T28, T29 |
 | D6 | Artefakt bütçesi + mercek kütüphanesi + tek sayfa | P19, P26, P27 | Bürokrasi | T10, T19, T26, T27 |
 | D7 | Onarım döngüsü: gözlenen hata + en küçük düzeltme | Kullanıcı | Kanıtsız değişiklik | T15 |
 | D8 | Optimizasyon döngüsü yasak | Kullanıcı | Sürekli iyileştirme | T27 |
 | D9 | Zaman kutusu + derin çalışma kotası | P14, P15 | Süre taşması | T14, T15 |
-| D10 | Derinleşme Sözleşmesi: 6 madde | Kullanıcı | Erken kapanış | T15, T17 |
+| D10 | Derinleşme Sözleşmesi: 7 madde | Kullanıcı | Erken kapanış; tekrar | T15, T17, T38 |
 | E1 | Hedef skoru 8 kriter; eşikler | P5 | Yanlış hedef | T5 |
 | E2 | Portföy dengesi + hız-derinlik | P5, P25 | Tek moda saplanma | T5, T25 |
 | E3 | Düşük değer filtresi: dust/nit/admin/teorik | P3, P5 | Değersiz bulgu avı | T3, T5 |
@@ -296,3 +306,91 @@ Her bileşen: `test edildi` / `incelenmedi` / `engelli`.
 - Bu dosya yalnızca (a) pilotta gözlenen hata, (b) platform kuralı değişikliği, (c) kullanıcı kararı ile değişir.
 - Her değişiklik `SURUM.md`'ye yazılır.
 - Yeni kural eklenirse, bir kuralın kaldırılması/birleştirilmesi gerekir.
+
+---
+
+## 15. Zorlama protokolü (H1–H8, S1–S3)
+
+> Bu bölüm "kapıyı kim açar" sorusunu cevaplar. G0–G7 araştırma aşamalarıdır; H1–H8 eylem öncesi runtime kontrolleridir. H kapıları aşama değildir; her eylemden önce çalışır ve kapalıyken eylem yapılamaz.
+
+### 15.1 Durum makinesi (STATE)
+
+`DEFTER.md` içinde tek bir `json state` bloğu tutulur:
+
+```json
+{
+  "schema": "pusula-state/1",
+  "target": "<slug>",
+  "system_version": "1.1.0",
+  "updated_at": "<ISO-8601>",
+  "legacy": false,
+  "env": {"chain": "fork", "fork_block": 0, "repo_commit": "..."},
+  "gates": {
+    "G0": {"status": "pass|partial|fail|na|unknown", "evidence": ["DEFTER.md#..."], "date": "..."}
+  },
+  "hypotheses": {
+    "H-001": {"level": "L4", "sheytan": "AFFIRM|none", "triyaj": "AFIRMA|none", "successor": "H-002|none:reason"}
+  },
+  "visits": [
+    {"area": "...", "last": "...", "lens": "...", "new_info": "...", "expected_delta": "..."}
+  ],
+  "approvals": [
+    {"action": "submit", "approved_by": "human", "approved_at": "...", "scope": "...", "report_hash": "..."}
+  ],
+  "open_questions": {"high": 0, "total": 0},
+  "coverage": {"unexamined": 0, "residual_risks": 0}
+}
+```
+
+**Kurallar:**
+- `system_version` uyuşmazsa dur.
+- `gates`: `pass` açık; `partial/fail/unknown` kapalı; `na` yalnız gerekçeli.
+- `hypotheses`: her H için `level`, `sheytan`, `triyaj`, `successor`.
+- `visits`: H8 için; `approvals`: H5 için.
+- STATE **önbellek**tir. Çelişkide `KAPSAM.md`, `DEFTER.md`, `MODEL.md`, `HIPOTEZLER/` kazanır.
+- STATE'i yalnızca Koordinatör, kanıt kaydından sonra günceller; avcı kendi lehine değiştiremez.
+
+### 15.2 Sekiz sert kapı
+
+| # | Kapı | Tetikleyici | Kontrol | Kapalıysa |
+|---|---|---|---|---|
+| **H1** | Kapsam | Hedef koduna okuma/yazma/test öncesi | Path, `KAPSAM.md` "In" satırı veya oturum kapsamı ID'siyle eşleşiyor mu? Sistem artefaktları serbest | Dur; ipucu kaydı; test yok |
+| **H2** | Mainnet | Ağ/tx/imza içeren her komut öncesi | `env.chain=fork`, `fork_block` dolu; `signAndSend`, `submitExtrinsic`, `eth_sendRawTransaction`, `--broadcast`, `PRIVATE_KEY` yok | Reddet; **istisna yok** |
+| **H3** | Kapı sırası | L4/L5, "ADAY BULGU", "raporlanabilir" etiketinden önce | G3, G4, G6 kayıtları + G5 PoC var mı? | L1–L3'te kal; "lead" de |
+| **H4** | Bağımsız roller | L4'ten önce | Şeytan + Triyaj notları; `context_id`, `prompt_hash`, verdict; bağlamlar farklı mı? | L4 yok |
+| **H5** | İnsan onayı | Gönderim/ifşa/canlı eylem öncesi | `approved_by`, `approved_at`, `action`, `scope`, `report_hash` kaydı var mı? | Eylem yok; **istisna yok** |
+| **H6** | Kapanış | "Bitti/tam tarama/kapandı" demeden önce | Yüksek VOI'li açık soru 0; "incelenmedi" 0 veya residüel riskli; "ne kaçırdım?" 3 maddesi test edilmiş/residüel; somut delta var | Kapatamaz; park/devam |
+| **H7** | Ardıl | Kill/park kaydından önce | Aynı alanda ardıl hipotez ID'si veya "ardıl yok + gerekçe + açık soru/kapsama notu" | Kayıt yok; H açık kalır |
+| **H8** | Tekrar | Daha önce bakılmış alana başlamadan | Ziyaret kaydında yeni lens/soru/diff + beklenen ΔBilgi var mı? | Başlanamaz; "ne kaçırdım" hipotezi yazılmalı |
+
+**Veto semantiği:** Kapı kapalıysa ajan o işi yapamaz; yalnızca kapıyı açacak kanıtı üretebilir.
+**İstisna:** H2 ve H5 istisnasız. H1 yalnızca `KAPSAM.md` güncellenip yeniden dondurulursa açılır. H3/H4/H6/H7/H8'de istisna yok; artefakt düzeltilir.
+
+### 15.3 Üç yumuşak kontrol
+
+| # | Kontrol | Ne zaman | Çıktı |
+|---|---|---|---|
+| **S1** | Derinleşme kaydı | Her oturum sonu + kapanış | Somut delta (L0→L1/L2/L3, invariant testi, kapı kapanışı, falsifier); "ne kaçırdım?" 3 maddesi + test/residüel risk |
+| **S2** | Zor/kolay yol | Her önemli seçimde | Kolay yol seçildiyse tek cümle gerekçe; yoksa "yüzeysel" işaretlenir |
+| **S3** | Hipotez kalitesi | Her H dosyasında | Saldırı anlatısı ("güvenli görünen varsayım → nasıl kırarım → hangi invariant çöker"), falsifier, ACH |
+
+### 15.4 `gate-check.ps1`
+
+- **Yer:** `SISTEM/ARACLAR/gate-check.ps1` (tek dosya, bağımlılıksız).
+- **Girdi:** `-Gate H1..H8 -TargetRoot <path> -Path/-Command/-Hypothesis/-Report/-Area`.
+- **Çıktı:** JSON `{gate, status:"open|closed", reasons, evidence}`; `exit 0` açık, `exit 1` kapalı, `exit 2` hata (fail-closed).
+- **Çalışma:** Artefaktları okur; STATE ile çelişirse kapalı sayar. Ağ yok; parse edemezse `exit 2`.
+- **Kullanım:** Koordinatör her eylemden önce çalıştırır; sonucu `DEFTER.md` → "Zorlama kayıtları"na yazar. İnsan spot-check eder.
+- **Test:** T31–T38 negatif, T39–T41 yumuşak.
+
+### 15.5 Legacy ve migrasyon
+
+- `legacy: true` hedeflerde yalnızca okuma/denetim serbest; yeni araştırma H1 kapalı.
+- Baseline gerçek durumla yazılır; **retroaktif yeşil yok**.
+- Örnek `hydration-dlt`: G0 partial, G1 partial, G2 partial, G3–G7 fail; H-020 L3, Şeytan/Triyaj none; 22 "incelenmedi"; Q-002 yüksek. H-020 "ADAY BULGU" değildir; G3/G4/G6 tamamlanana kadar L4 yok.
+
+### 15.6 Ölçüm ve Goodhart
+
+- Başarı metriği "geçen kapı sayısı" değil: önlenen geçersiz bulgu, denetimden sağ çıkan hipotez, zamanında kill.
+- Kapı sayısı hedefe dönüşürse oynanır; bu yüzden denetim örneklemi ve insan spot-check zorunlu.
+- Aylık: 5 eylem örneklemi; 1 hipotez bağımsız denetim; 1 insan spot-check.

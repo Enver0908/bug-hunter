@@ -24,7 +24,8 @@ SISTEM/
 ├── KILAVUZ.md          # user guide
 ├── SABLONLAR/          # KAPSAM, MODEL, DEFTER, HIPOTEZ, RAPOR, ...
 ├── ROLLER/             # Researcher, Adversary, Triager, Coordinator
-├── TESTLER/            # T01–T30 + D12; 34/34 results
+├── TESTLER/            # T01–T30, D12, T31–T41; 45 tests
+├── ARACLAR/            # gate-check.ps1 (fail-closed enforcement checker)
 └── HEDEFLER/
     ├── _ORNEK/         # empty target skeleton
     └── _PILOT/         # synthetic pilot with a runnable PoC
@@ -58,11 +59,30 @@ Do not assume; apply what the files say. If a rule is missing, conflicting, or s
 - **G6 Impact:** scope, novelty, impact chain, severity, economic and defender falsifiers.
 - **G7 Report:** platform template complete, every claim traceable, human approval.
 
+## Enforcement (v1.1)
+
+Eight runtime gates run **before** an action, not after:
+
+| Gate | Question | Closed means |
+|---|---|---|
+| H1 Scope | Is this path in the frozen scope table? | No read/test |
+| H2 Mainnet | Is the environment a fork? | Command refused; no exception |
+| H3 Gate order | Are G3/G4/G6 + G5 recorded? | No L4/L5, no "candidate finding" |
+| H4 Independent roles | Did Adversary and Triager run in separate contexts? | No L4 |
+| H5 Human approval | Is there an approval record? | No submission; no exception |
+| H6 Closure | Any high-VOI open question or unexamined component? | Cannot close |
+| H7 Successor | Does a killed/parked hypothesis have a successor or a justified "none"? | Kill/park not recorded |
+| H8 Revisit | Is there a new lens, question, or code diff? | No work on the same area |
+
+The gates are **fail-closed**: a missing artifact, a parse error, or a stale state closes the gate. `SISTEM/ARACLAR/gate-check.ps1` is the single, dependency-free checker (exit `0` open, `1` closed, `2` error). It is a protocol tool, not a harness hook; a pre-tool hook is a v1.2 candidate for H2/H5 only.
+
 ## Verification
 
-- **Structural:** 30/30 principles, 10/10 values, 5/5 patience rules, 35 rules, 8 gates.
-- **Behavioral:** 34/34 scenario tests passed, 0 critical violations.
+- **Structural:** 30/30 principles, 10/10 values, 5/5 patience rules, 35 rules, 8 research gates, 8 enforcement gates, 3 soft checks.
+- **Enforcement:** `gate-check.ps1` exercised against positive and negative fixtures; H2/H5 fail closed.
+- **Behavioral:** 45 scenario tests (T01–T30, D12-1–4, T31–T41); the v1.0 34/34 results are preserved; the 11 new tests target the enforcement layer.
 - **Pilot:** H-001 (reentrancy) reached L4; `node SISTEM/HEDEFLER/_PILOT/poc.js` → `PASS: H-001 verified`.
+- **Cold start:** a fresh session follows `BASLAT.md` and is stopped by a closed H gate.
 - Details: `SISTEM/TESTLER/SONUC.md`, `SISTEM/SISTEM-DURUM.md`.
 
 ## Limitations

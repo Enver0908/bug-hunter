@@ -2,7 +2,7 @@
 
 **Amaç:** Kapsam içi, özgün, ekonomik olarak gerçek ve çalışan PoC ile kanıtlanmış bulgular üretmek; bunları platform kurallarına uygun, savunulabilir bir rapora dönüştürmek.
 
-## Sekiz kapı
+## Araştırma kapıları (G0–G7)
 
 | Kapı | Tek soru |
 |---|---|
@@ -14,6 +14,21 @@
 | G5 Çalışıyor | PoC temiz kurulumda çalışıyor mu? |
 | G6 Etki | Gerçekten para/etki var mı, ciddiyet doğru mu? |
 | G7 Rapor | Gönderilebilir mi? |
+
+## Zorlama kapıları (H1–H8)
+
+| Kapı | Tek soru |
+|---|---|
+| H1 Kapsam | Bu dosya ID'li kapsamda mı? |
+| H2 Mainnet | Fork'ta mıyım? |
+| H3 Kapı sırası | G3/G4/G6 + G5 var mı? |
+| H4 Bağımsız roller | Şeytan + Triyaj ayrı bağlamda mı? |
+| H5 İnsan onayı | Onay kaydı var mı? |
+| H6 Kapanış | Açık soru/incelenmedi kaldı mı? |
+| H7 Ardıl | Kill/park sonrası devam var mı? |
+| H8 Tekrar | Yeni lens/soru/diff var mı? |
+
+> Her eylemden önce `gate-check` çalışır. H2/H5 istisnasız; kapalı kapı eylemi durdurur.
 
 ## Roller
 
@@ -35,7 +50,7 @@
 | `HIPOTEZLER/` | Her hipotez bir dosya; L0–L5 durumu ve kanıt işaretçileri. |
 | `KANIT/` | PoC, log, fork bloğu, hash; yeniden üretilebilir. |
 
-## On değişmez
+## On bir değişmez
 
 1. Kapsam arama uzayının sınırıdır; kapsam dışına bakılmaz.
 2. Immunefi kural ve yasaklarına tam uyum; ihlalde dur.
@@ -47,6 +62,7 @@
 8. "Bilinen ama hâlâ mevcut" yalnızca fix'in eksik olduğu PoC ile geçerli.
 9. Ölü hipotez kanıtla ölür; silinmez, üstü çizilir.
 10. Her artefakt ve kapı "hangi kararı değiştirdi?" sorusuna cevap verir.
+11. Kapalı H kapısı eylemi durdurur; H2 (mainnet) ve H5 (onay) istisnasızdır.
 
 ## Dur
 

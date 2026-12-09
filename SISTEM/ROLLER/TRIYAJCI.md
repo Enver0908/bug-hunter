@@ -21,6 +21,8 @@ Yedi adımı sırayla uygula. Her adımda "hayır" cevabı bulgunun durumunu dü
 ## Çıktı formatı
 
 ```
+CONTEXT_ID: <subagent/chat id>
+PROMPT_HASH: <sha256 of the prompt>
 VERDICT: AFIRMA | INDIR | RED
 KAPSAM: <KAPSAM.md satırı>
 OZGUNLUK: <kaynak / yok>

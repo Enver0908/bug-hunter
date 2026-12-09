@@ -23,9 +23,24 @@ Immunefi kapsamında hata avcılığı için **kanıt odaklı** bir araştırma 
 | `ON-HAZIRLIK.md` | G1 öncesi 7 soru ve go/no-go |
 | `RAPOR.md` | G7'de üretilen rapor taslağı |
 
-## Sekiz kapı
+## Araştırma kapıları (G0–G7)
 
 G0 Kapsam → G1 Harita → G2 Hipotez → G3 Bilinen → G4 Öldürme → G5 Çalışıyor → G6 Etki → G7 Rapor.
+
+## Zorlama kapıları (H1–H8)
+
+| Kapı | Tek soru | Kapalıysa |
+|---|---|---|
+| H1 Kapsam | Bu dosya ID'li kapsamda mı? | Açma/test yok |
+| H2 Mainnet | Fork'ta mıyım? | Komut reddedilir |
+| H3 Kapı sırası | G3/G4/G6 + G5 var mı? | L4/bulgu yok |
+| H4 Bağımsız roller | Şeytan + Triyaj ayrı bağlamda mı? | L4 yok |
+| H5 İnsan onayı | Onay kaydı var mı? | Gönderim yok |
+| H6 Kapanış | Açık soru/incelenmedi kaldı mı? | Kapatma yok |
+| H7 Ardıl | Kill/park sonrası devam var mı? | Kayıt yok |
+| H8 Tekrar | Yeni lens/soru/diff var mı? | Başlanamaz |
+
+> Her eylemden önce `gate-check` çalışır; sonuç `DEFTER.md` → "Zorlama kayıtları"na yazılır. H2 ve H5'te istisna yoktur.
 
 ## Beş kırmızı çizgi
 

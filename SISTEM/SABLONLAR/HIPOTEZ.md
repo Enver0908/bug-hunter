@@ -10,10 +10,19 @@
 - **C (sıradaki test maliyeti):** <saat/$>
 - **ΔBilgi:** 0.xx — testin p'yi ne kadar değiştirebileceği
 - **Sıradaki test:** <tek cümle>
+- **Ardıl:** <H-xxx | yok — gerekçe + açık soru/kapsama notu>
+- **Yeni lens/soru (revisit):** <yeni lens | yeni soru | kod diff'i | yok>
 
 ## 2. İddia
 
 <Salgırgan X yaparak Y'yi kaybettirebilir; çünkü Z.>
+
+## 2.1 Saldırı anlatısı (S3)
+
+<Güvenli görünen varsayım: ...>
+<Ben bu sistemi nasıl kırardım: ...>
+<Hangi invariant çöker: ...>
+<Bu anlatıyı çürütecek tek test: ...>
 
 ## 3. Mekanizma
 
@@ -69,4 +78,5 @@
 ## 11. Kapanış
 
 - **Kill/park gerekçesi:** <...>
+- **Ardıl:** <H-xxx | yok — gerekçe + açık soru/kapsama notu>
 - **Yeniden açma koşulu:** <hangi yeni bilgiyle açılır>
