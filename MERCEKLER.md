@@ -1,85 +1,97 @@
-# MERCEKLER — Saldırı Merceği Kütüphanesi
+# MERCEKLER — Attack Lens Library
 
-> Hangi kararı değiştirir: Bu protokolde hangi sınıf sorunlar mümkün, hangi falsifier uygulanır?
+> Which class of problem is possible here, and which falsifier applies?
 
-**Kullanım:** Her mercek bir *soru* üretir, sonuç değil. Mercek, hedefin `MODEL.md`'sindeki bir değer akışı/güven sınırı ile eşleşmeden hipotez sayılmaz. Yeni mercek yalnızca bir olay/deneyim sonrası eklenir; her mercek en az bir gerçek örnek veya çalıştırılmış test taşır.
+**Usage:** Each lens produces a *question*, not a conclusion. A lens is not a hypothesis until it is matched to a value flow or trust boundary in the target's `MODEL.md`. A new lens is added only after a real incident or experiment; every lens carries at least one real example or executed test.
 
 ## 1. Reentrancy
-- **Mekanizma:** Dış çağrı, durum güncellemesinden önce.
-- **Ön koşul:** Dış çağrıyı kontrol eden saldırgan; aynı fonksiyona yeniden giriş.
-- **Etki:** Fon kaybı, pay şişirme.
-- **Falsifier:** Durum güncellemesi çağrıdan önce mi? Reentrancy guard var mı?
-- **Örnek:** Pilot H-001.
 
-## 2. Erişim kontrolü
-- **Mekanizma:** Hassas fonksiyonda eksik/yanlış rol kontrolü; initializer; upgrade yetkisi.
-- **Ön koşul:** Yetkisiz çağrı yolu.
-- **Etki:** Fon çekme, mint, pause, upgrade.
-- **Falsifier:** Tüm dış çağrı noktalarında modifier var mı? Proxy admin yolu var mı?
-- **Örnek:** `adminDrain` (kapsam dışı ama mercek).
+- **Mechanism:** External call before the state update.
+- **Precondition:** The attacker controls the external call and can re-enter the same function.
+- **Impact:** Fund loss, share inflation.
+- **Falsifier:** Is state updated before the call? Is there a reentrancy guard?
+- **Example:** A withdraw path that calls out before updating balances.
 
-## 3. Oracle / fiyat manipülasyonu
-- **Mekanizma:** Spot fiyat, TWAP penceresi, stale fiyat, tek kaynak.
-- **Ön koşul:** Manipüle edilebilir likidite; flash loan.
-- **Etki:** Yanlış borç/kolateral, likidasyon, arbitraj.
-- **Falsifier:** Fiyat kaynağı ve güncellik kontrolü; devre dışı feed davranışı.
+## 2. Access control
 
-## 4. Muhasebe / yuvarlama
-- **Mekanizma:** Yuvarlama yönü, pay/asset dönüşümü, fee muhasebesi.
-- **Ön koşul:** Küçük miktarlar veya tekrarlı işlem.
-- **Etki:** Yavaş değer sızıntısı veya tek işlemde kayıp.
-- **Falsifier:** Invariant (sum balances == total) ve sınır değerler.
+- **Mechanism:** Missing or wrong role check on a sensitive function; initializer; upgrade authority.
+- **Precondition:** An unauthorized call path exists.
+- **Impact:** Fund withdrawal, minting, pause, upgrade.
+- **Falsifier:** Is a modifier present at every external entry point? Is there a proxy-admin path?
+- **Example:** An owner-only drain function that is reachable without the expected role check.
+
+## 3. Oracle / price manipulation
+
+- **Mechanism:** Spot price, TWAP window, stale price, single source.
+- **Precondition:** Manipulable liquidity; flash loan.
+- **Impact:** Wrong debt/collateral, liquidation, arbitrage.
+- **Falsifier:** Price source and freshness check; behavior when the feed is down.
+
+## 4. Accounting / rounding
+
+- **Mechanism:** Rounding direction, share/asset conversion, fee accounting.
+- **Precondition:** Small amounts or repeated transactions.
+- **Impact:** Slow value leak or a single-transaction loss.
+- **Falsifier:** Invariant (`sum(balances) == total`) and boundary values.
 
 ## 5. Share inflation / donation
-- **Mekanizma:** İlk yatırımcı avantajı; doğrudan transferle fiyat şişirme.
-- **Ön koşul:** Boş/az likidite; yuvarlama.
-- **Etki:** Sonraki yatırımcının payı yenir.
-- **Falsifier:** Minimum likidite, virtual shares, dead shares.
 
-## 6. Başlatma / proxy
-- **Mekanizma:** Initializer çağrılmamış; implementation sahipliği; storage çakışması.
-- **Ön koşul:** Deploy/upgrade sırası.
-- **Etki:** Ele geçirme, kalıcı donma.
-- **Falsifier:** Initialize edilmiş mi? Implementation owner'ı kim?
+- **Mechanism:** First-depositor advantage; price inflation via direct transfer.
+- **Precondition:** Empty or thin liquidity; rounding.
+- **Impact:** The next depositor's share is diluted.
+- **Falsifier:** Minimum liquidity, virtual shares, dead shares.
 
-## 7. İmza / replay
-- **Mekanizma:** Nonce, chainId, domain separator, malleability.
-- **Ön koşul:** İmza tabanlı yol.
-- **Etki:** Tekrar kullanım, yetkisiz işlem.
-- **Falsifier:** Nonce ve domain ayrımı; ecrecover sıfır adresi.
+## 6. Initialization / proxy
+
+- **Mechanism:** Initializer not called; implementation ownership; storage collision.
+- **Precondition:** Deploy or upgrade sequence.
+- **Impact:** Takeover, permanent freeze.
+- **Falsifier:** Is it initialized? Who owns the implementation?
+
+## 7. Signature / replay
+
+- **Mechanism:** Nonce, chain ID, domain separator, malleability.
+- **Precondition:** A signature-based path.
+- **Impact:** Replay, unauthorized action.
+- **Falsifier:** Nonce and domain separation; `ecrecover` zero address.
 
 ## 8. Front-running / MEV
-- **Mekanizma:** İşlem sırası; slippage; deadline.
-- **Ön koşul:** Açık mempool; değerli işlem.
-- **Etki:** Kötü fiyat, gas griefing.
-- **Falsifier:** Slippage/deadline parametreleri; commit-reveal.
+
+- **Mechanism:** Transaction ordering; slippage; deadline.
+- **Precondition:** Public mempool; valuable transaction.
+- **Impact:** Bad price, gas griefing.
+- **Falsifier:** Slippage/deadline parameters; commit-reveal.
 
 ## 9. DoS / gas
-- **Mekanizma:** Sınırsız döngü, büyüyen dizi, dış çağrı revert'i.
-- **Ön koşul:** Kullanıcı kontrollü uzunluk veya dış bağımlılık.
-- **Etki:** Fonksiyon kilitlenmesi.
-- **Falsifier:** Gaz üst sınırı; try/catch; pull-over-push.
 
-## 10. Entegrasyon / token tuhaflıkları
-- **Mekanizma:** Fee-on-transfer, rebasing, blacklist, ERC-777 hook, farklı decimal.
-- **Ön koşul:** Desteklenen token listesi.
-- **Etki:** Fazla/eksik kredi, reentrancy.
-- **Falsifier:** Balance-delta muhasebesi; token davranış testi.
+- **Mechanism:** Unbounded loop, growing array, external call revert.
+- **Precondition:** User-controlled length or external dependency.
+- **Impact:** Function lock-up.
+- **Falsifier:** Gas cap; try/catch; pull-over-push.
 
-## 11. Yönetişim / timelock
-- **Mekanizma:** Tek oy ile uygulama; timelock bypass; acil yetki.
-- **Ön koşul:** Yönetişim gücü.
-- **Etki:** Protokol ele geçirme.
-- **Falsifier:** Gecikme, eşik, iptal yolu.
+## 10. Integration / token quirks
+
+- **Mechanism:** Fee-on-transfer, rebasing, blacklist, ERC-777 hook, different decimals.
+- **Precondition:** The supported token list.
+- **Impact:** Over- or under-credit, reentrancy.
+- **Falsifier:** Balance-delta accounting; token behavior test.
+
+## 11. Governance / timelock
+
+- **Mechanism:** Single-vote execution; timelock bypass; emergency authority.
+- **Precondition:** Governance power.
+- **Impact:** Protocol takeover.
+- **Falsifier:** Delay, threshold, cancellation path.
 
 ## 12. Upgrade / storage
-- **Mekanizma:** Storage layout çakışması; yanlış implementation; initialize tekrarı.
-- **Ön koşul:** Proxy/upgrade.
-- **Etki:** Kalıcı bozulma, ele geçirme.
-- **Falsifier:** Storage slot karşılaştırması; upgrade yetkisi.
 
-## Güncelleme kuralı
+- **Mechanism:** Storage layout collision; wrong implementation; repeated initialization.
+- **Precondition:** Proxy or upgrade.
+- **Impact:** Permanent corruption, takeover.
+- **Falsifier:** Storage slot comparison; upgrade authority.
 
-- Yeni mercek: en az bir gerçek olay veya çalıştırılmış test + falsifier.
-- Kullanılmayan mercek: 3 hedefte hiç eşleşmediyse arşivle.
-- Her mercek, `MODEL.md`'deki bir bileşenle eşleşmeden hipotez üretmez.
+## Update rule
+
+- New lens: at least one real incident or executed test, plus a falsifier.
+- Unused lens: archive it if it has not matched any target in three engagements.
+- No lens produces a hypothesis without a match to a component in `MODEL.md`.

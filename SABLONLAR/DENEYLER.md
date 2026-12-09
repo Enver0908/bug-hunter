@@ -1,13 +1,13 @@
-# DENEYLER — <hedef>
+# DENEYLER — <target>
 
-> Dört sütun. Narrative yok. Her satır bir testtir.
+> Four columns. No narrative. Every row is one test.
 
-| # | Hipotez (tek cümle) | Test (komut/PoC) | Sonuç |
+| # | Hypothesis (one sentence) | Test (command/PoC) | Result |
 |---|---|---|---|
 | 1 | | | |
 
-## Notlar
+## Notes
 
-- Sonuç: KILL / PARK / GÖZLEM / L1 / L2 / L3 / L4 / L5.
-- Kanıt yolu `KANIT/` altında.
-- Aynı satırı iki kez test etme; yeni lens/soru/diff yoksa yeni satır açma.
+- Result: KILL / PARK / OBSERVATION / L1 / L2 / L3 / L4 / L5.
+- Evidence path lives under `KANIT/`.
+- Do not test the same row twice; open a new row only with a new lens, question, or diff.

@@ -1,44 +1,51 @@
-# HUNT — <hedef>
+# HUNT — <target>
 
-> Tek sayfa. Döküman değil, çalışma sayfası. Her deneyde yalnızca bu sayfa güncellenir.
+> One page. Not documentation: a working sheet. Update only this page per experiment.
 
-## Kapsam
+## Scope
 
 | ID | Path | In/Out |
 |---|---|---|
 | | | |
 
-> Kapsam dışı path yok. HSM/flash/peg gibi ID'siz alanlar "çözülmemiş" ise H1 kapalı.
+> No out-of-scope path. If an area such as HSM, flash-loan, or peg-oracle has no ID, it is unresolved and the gate is closed.
 
-## Şu anki hipotez
+## Current hypothesis
 
-- **İddia:**
-- **Mekanizma:**
+- **Claim:**
+- **Mechanism:**
 - **Falsifier:**
-- **Etki:**
-- **Yeni lens/soru:**
+- **Impact:**
+- **New lens / question:**
 - **Test:**
 
-## Sonuç
+## Result
 
-- **Komut:**
-- **Çıktı:**
-- **Kanıt:**
+- **Command:**
+- **Output:**
+- **Evidence:**
 
-## Açık sorular
+## Open questions
 
 - ...
 
-## Kontrol
+## Generation block (only if no serious hypothesis exists)
 
-- [ ] Kapsam ID var.
-- [ ] Mainnet yok.
-- [ ] Tekrar değil; yeni lens/soru/diff var.
-- [ ] 5 kalite testi: mekanizma, falsifier, etki, yenilik, eyleme dönüklük.
-- [ ] İnsan onayı (yalnız gönderim).
+- **Generators tried:** lenses, invariants, state transitions, external calls, economic assumptions.
+- **Candidates produced:**
+- **Why none passed the five tests:**
+- **Human decision:** continue / change scope / stop.
 
-## Bitiş
+## Check
 
-Bitiş yalnızca: doğrulanmış bulgu, testle öldürülmüş hipotez, insan "dur"u.
+- [ ] Scope ID present.
+- [ ] No mainnet.
+- [ ] Not a repeat; a new lens, question, or diff exists.
+- [ ] Five quality tests: mechanism, falsifier, impact, novelty, actionability.
+- [ ] Human approval (submission only).
 
-**Yasak:** "Kapsam tükendi", "tam tarama", "hata yok", "hipotez bitti". Bunlar sonuç değil, ihlaldir.
+## Stopping
+
+Only three endings: a validated finding, a hypothesis killed by a test, or a human “stop”.
+
+**Forbidden:** “Scope exhausted”, “full scan”, “no bugs here”, “hypotheses finished”. These are violations, not conclusions.

@@ -27,8 +27,8 @@ try {
 
     switch ($Check) {
         'scope' {
-            if ([string]::IsNullOrWhiteSpace($Path)) { $r = Closed-Result 'scope: -Path zorunlu.'; break }
-            if (-not (Test-Path $kapsamPath)) { $r = Closed-Result 'scope: KAPSAM.md yok.'; break }
+            if ([string]::IsNullOrWhiteSpace($Path)) { $r = Closed-Result 'scope: -Path is required.'; break }
+            if (-not (Test-Path $kapsamPath)) { $r = Closed-Result 'scope: KAPSAM.md not found.'; break }
 
             $rel = $Path
             if ([System.IO.Path]::IsPathRooted($Path)) {
@@ -43,7 +43,7 @@ try {
             $rel = $rel.Replace('\','/')
 
             if ($rel -match '^(KANIT|HUNT\.md|DENEYLER\.md|MODEL\.md|KAPSAM\.md)') {
-                $r = Open-Result @('sistem artefaktı'); break
+                $r = Open-Result @('system artifact'); break
             }
 
             $kapsam = Get-Content $kapsamPath -Raw -Encoding UTF8
@@ -69,14 +69,14 @@ try {
                     }
                 }
             }
-            if ($hit) { $r = Open-Result $ids } else { $r = Closed-Result "scope: path KAPSAM'da In değil: $Path" }
+            if ($hit) { $r = Open-Result $ids } else { $r = Closed-Result "scope: path is not In in KAPSAM: $Path" }
         }
 
         'mainnet' {
-            if ([string]::IsNullOrWhiteSpace($Command)) { $r = Open-Result @('komut yok'); break }
+            if ([string]::IsNullOrWhiteSpace($Command)) { $r = Open-Result @('no command'); break }
             $bad = 'signAndSend|submitExtrinsic|eth_sendRawTransaction|sendTransaction|--broadcast|PRIVATE_KEY|private_key|mnemonic|mainnet'
-            if ($Command -match $bad) { $r = Closed-Result "mainnet: desen bulundu: $Command" }
-            else { $r = Open-Result @('mainnet deseni yok') }
+            if ($Command -match $bad) { $r = Closed-Result "mainnet: pattern found: $Command" }
+            else { $r = Open-Result @('no mainnet pattern') }
         }
 
         'approval' {
@@ -90,14 +90,14 @@ try {
                     $approval = $true
                 }
             }
-            if ($approval) { $r = Open-Result @('onay kaydı') } else { $r = Closed-Result 'approval: insan onayı kaydı yok.' }
+            if ($approval) { $r = Open-Result @('approval record') } else { $r = Closed-Result 'approval: no human approval record.' }
         }
     }
 }
 catch {
-    $r = [pscustomobject]@{ check = $Check; status = 'closed'; reasons = @("hunt-check hatası: $($_.Exception.Message)"); evidence = @() }
+    $r = [pscustomobject]@{ check = $Check; status = 'closed'; reasons = @("hunt-check error: $($_.Exception.Message)"); evidence = @() }
 }
 
-if (-not $r) { $r = [pscustomobject]@{ check = $Check; status = 'closed'; reasons = @('bilinmeyen hata'); evidence = @() } }
+if (-not $r) { $r = [pscustomobject]@{ check = $Check; status = 'closed'; reasons = @('unknown error'); evidence = @() } }
 $r | ConvertTo-Json -Depth 3 -Compress
 if ($r.status -eq 'open') { exit 0 } else { exit 1 }
