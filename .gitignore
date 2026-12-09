@@ -1,12 +1,12 @@
 # Dependencies and build outputs
 **/node_modules/
+**/target/
 **/dist/
 **/build/
 
-# Active target workspaces (system repo includes only _ORNEK and _PILOT)
-SISTEM/HEDEFLER/*
-!SISTEM/HEDEFLER/_ORNEK/
-!SISTEM/HEDEFLER/_PILOT/
+# Active target workspaces (system repo contains templates only)
+HUNT/
+ARSIV/
 
 # Archives
 *.zip
