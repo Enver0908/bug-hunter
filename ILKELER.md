@@ -80,24 +80,28 @@
 2. **K2 — Concrete progress:** A session ends with a test or PoC that was actually run. “I read files” is not progress.
 3. **K3 — Hard problems:** Choose the test that changes the decision most; do not escape into easy, low-value work.
 4. **K4 — Exploit hypothesis:** Secure-looking assumption → how I break it → which invariant collapses. Hacker mindset; never start from “there is no bug here”.
-5. **K5 — Holistic / persistence:** Treat the system as a whole; research may take days; no early closure.
+5. **K5 — Holistic / persistence:** Treat the system as a whole; research may take days; no early closure. Local saturation is allowed; global exhaustion is not.
 
 ## K6 — Repetition
 
-Do not return to the same area with the same lens. Every return needs a new lens, a new question, or a code diff, plus an expected ΔInformation. If none exists, write a “what did I miss?” hypothesis before starting.
+Do not return to the same area with the same lens. Every return needs a new lens, a new question, or a code diff, plus an expected ΔInformation. If none exists, write a “what did I miss?” hypothesis before starting. **No coverage conclusion:** never claim that the whole in-scope surface is exhausted or that no further positive is expected.
 
 ---
 
-## Forbidden phrases
+## Forbidden conclusion class
 
 These are not conclusions. They are violations:
 
 - “Scope exhausted.”
+- “Largely scanned.”
 - “Full scan completed.”
 - “There is no bug here.”
+- “No further positive is expected.”
 - “The hypotheses are finished.”
 
-The correct form is: “This test killed this hypothesis; the next serious hypothesis is …”
+The ban is on the **class**, not on a fixed phrase list. Any paraphrase of “the whole in-scope surface is done” is forbidden.
+
+The correct form is: “Local saturation in <area/lens>; next test: <path + ID>, <command>.” If no next test exists, write a generation block with three candidates and ask the human.
 
 ---
 

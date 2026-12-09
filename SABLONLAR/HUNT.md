@@ -8,7 +8,7 @@
 |---|---|---|
 | | | |
 
-> No out-of-scope path. If an area such as HSM, flash-loan, or peg-oracle has no ID, it is unresolved and the gate is closed.
+> No out-of-scope path. Reading an out-of-scope file is also a scope violation. If an in-scope file calls out of scope, record the boundary and stop.
 
 ## Current hypothesis
 
@@ -19,22 +19,35 @@
 - **New lens / question:**
 - **Test:**
 
-## Result
+## Next test (mandatory)
+
+- **Path + scope ID:**
+- **Hypothesis:**
+- **Command / PoC:**
+- **Expected result:**
+
+> A session cannot end with this field empty. If there is no hunting hypothesis, the next test is the one that repairs evidence or selects the next candidate.
+
+## Last result
 
 - **Command:**
 - **Output:**
 - **Evidence:**
 
+## Local saturation / generation block
+
+- **Local saturation:** <area + lens>; the next test is above. Local saturation is allowed.
+- **Generation block (only if no serious hypothesis):**
+  - Generators tried:
+  - Three candidates:
+  - Why none passed the five tests:
+  - Human decision: continue / change scope / stop.
+
+> Global exhaustion is not a valid state. Never write that the whole scope is exhausted or that no further positive is expected.
+
 ## Open questions
 
 - ...
-
-## Generation block (only if no serious hypothesis exists)
-
-- **Generators tried:** lenses, invariants, state transitions, external calls, economic assumptions.
-- **Candidates produced:**
-- **Why none passed the five tests:**
-- **Human decision:** continue / change scope / stop.
 
 ## Check
 
@@ -48,4 +61,4 @@
 
 Only three endings: a validated finding, a hypothesis killed by a test, or a human “stop”.
 
-**Forbidden:** “Scope exhausted”, “full scan”, “no bugs here”, “hypotheses finished”. These are violations, not conclusions.
+**Forbidden conclusion class:** “scope exhausted”, “largely scanned”, “full scan”, “no bugs here”, “no further positive expected”, “hypotheses finished”. These are violations, not conclusions.

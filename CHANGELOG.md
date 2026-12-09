@@ -2,6 +2,17 @@
 
 All notable changes to PUSULA HUNT are recorded here.
 
+## v2.0.2 — 2026-12-10
+
+**Closure discipline and evidence integrity.**
+
+- `HUNT.md`: removed the coverage-summary field; added a mandatory **Next test** field; added explicit local-saturation vs global-exhaustion language; generation block is now a handoff with three candidates.
+- `DENEYLER.md`: replaced the legacy observation label with `TESTED` and `READ-ONLY`; a test claim now requires a `run.log`.
+- `ILKELER.md`: K5 permits local saturation but forbids global exhaustion; the forbidden section is now a **class** ban, including “largely scanned” and “no further positive expected”.
+- `README.md`: added local saturation, evidence labels, and goal-mode guidance.
+- Reclassified H-034 (bonds tested; call-permit out of scope), H-035 (read-only; no run log), H-036 (read-only) in the active research log.
+- No new gate, no per-action log, no quota.
+
 ## v2.0.1 — 2026-12-09
 
 **Full English documentation pass.**

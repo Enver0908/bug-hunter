@@ -49,6 +49,24 @@ These apply **only at candidate or closure time**, not on every action.
 
 Do not return to the same area with the same lens. Every return needs a new lens, a new question, or a code diff, plus an expected information delta. If none exists, write a “what did I miss?” hypothesis first.
 
+## Local saturation vs global exhaustion
+
+There is a legitimate intermediate state: **local saturation**. A specific area, under a specific lens, may have no serious hypothesis left. That is allowed. The required output is a new area or lens plus a next test.
+
+There is no legitimate **global exhaustion** state. “The whole scope is done” is not a result. The working sheet has a mandatory **Next test** field; a session cannot end with it empty.
+
+When no serious hypothesis exists anywhere, the agent writes a **generation block**: generators tried, three candidates, why none passed the five tests, and a human decision. That is a handoff, not completion; the default is to continue with the first candidate.
+
+## Evidence labels
+
+Every row in `DENEYLER.md` ends in one of:
+
+- `TESTED` — a command was run; the test column points to a `run.log` with command and exit code.
+- `READ-ONLY` — code was read; no command was run. It cannot support “no candidate” or “scope exhausted”.
+- `KILL` / `PARK` — hypothesis status after a test.
+
+The legacy observation label is retired because it hid the difference between reading and testing.
+
 ## What makes a hypothesis serious
 
 A hypothesis is accepted only if it has all five:
@@ -79,8 +97,8 @@ Research may take days. Time alone is not a reason to close.
 |---|---|
 | `ILKELER.md` | 30 principles, G0, values, patience, five user rules, repetition rule. |
 | `MERCEKLER.md` | 12 attack lenses with mechanism, precondition, impact, and falsifier. |
-| `HUNT.md` | One-page working sheet: scope, current hypothesis, test, result, next. |
-| `DENEYLER.md` | Four-column experiment log: # / hypothesis / test / result. |
+| `HUNT.md` | One-page working sheet: scope, current hypothesis, mandatory next test, result, local saturation. |
+| `DENEYLER.md` | Four-column experiment log: # / hypothesis / test / result; `TESTED` vs `READ-ONLY`. |
 | `SABLONLAR/` | English templates for `HUNT.md` and `DENEYLER.md`. |
 | `ROLLER/` | Adversary and Triager prompts, used only at candidate time. |
 | `ARACLAR/hunt-check.ps1` | The three hard-limit checks. No logs. |
@@ -98,6 +116,8 @@ Target-specific files — `KAPSAM.md`, `MODEL.md`, `KANIT/`, `target/` — are c
 5. Pick one serious hypothesis; write mechanism, falsifier, impact, new lens, and test.
 6. Run the test. Update `HUNT.md` and add one row to `DENEYLER.md`.
 7. Repeat. Keep documentation under 10% of the session.
+
+> **Goal mode:** if you run HUNT inside an agent goal mode, set the objective to the loop — “run the next test, then the next” — not “find a bug”. Only a human stop ends the goal. A generation block is a handoff, not goal completion.
 
 ## `hunt-check.ps1`
 
@@ -140,6 +160,7 @@ Measure outcomes, not process compliance:
 
 ## Versioning
 
+- **v2.0.2** — local saturation vs global exhaustion; mandatory next test; `TESTED`/`READ-ONLY` evidence labels; H-034/H-035/H-036 reclassified; goal-mode note.
 - **v2.0.1** — full English documentation pass; no functional change to the protocol.
 - **v2.0.0** — HUNT: minimal hunting system. This is the current `main`.
 - **v1.1.0** — the previous rule/gate system, preserved as a tag for reference and rollback.
