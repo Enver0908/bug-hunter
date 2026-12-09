@@ -55,7 +55,9 @@
 
 1. Gerçek bir Immunefi programında kuru prova: yalnızca ön hazırlık + model; exploit yok.
 2. Pilotu Foundry'ye taşı (ortam kurulursa).
-3. İlk gerçek hedefte G0–G1; ölçüm.
+3. v1.2: DSH `PreToolUse` hook'u yalnızca H2/H5 için; 2 oturumluk ihlal ölçümü sonrası.
+4. `hydration-dlt` baseline migrasyonu (checkpoint sonrası; retroaktif yeşil yok).
+5. İlk gerçek hedefte G0–G1; ölçüm.
 
 ## 7. Kabul durumu
 
