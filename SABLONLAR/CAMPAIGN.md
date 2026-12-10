@@ -20,6 +20,16 @@
 - Trust boundaries:
 - Entry points:
 
+## Doctrine
+
+- **Assume nothing, question everything.** Reopen prior “safe” assumptions under new roles, order, state, and composition.
+- **Hunt trust boundaries and call filters.** Follow origin → call → filter → dispatch → egress; a file is not a boundary.
+- **Adversarial reasoning.** Where do authorized and unauthorized access mix? What breaks when two safe components compose? Which guarantee fails when order, time, or role changes?
+- **Recursive.** Every failed hypothesis yields new information; find the root cause and its variants.
+- **Evidence-driven.** Separate verified, untested, and eliminated; do not produce false positives; do not eliminate an untested hypothesis on the first failure.
+- **No shallow closure.** “No vulnerabilities found” is not “No vulnerabilities exist”. State what was proved, eliminated, and still untested.
+- **Composition.** Turn low-impact behaviors into a high-impact chain; reason about call filter + origin + state + economic outcome together.
+
 ## Lead queue
 
 | Lead | Status | One-line |
