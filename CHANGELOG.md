@@ -25,7 +25,7 @@ All notable changes to PUSULA HUNT are recorded here.
 - `DENEYLER.md`: replaced the legacy observation label with `TESTED` and `READ-ONLY`; a test claim now requires a `run.log`.
 - `ILKELER.md`: K5 permits local saturation but forbids global exhaustion; the forbidden section is now a **class** ban, including “largely scanned” and “no further positive expected”.
 - `README.md`: added local saturation, evidence labels, and goal-mode guidance.
-- Reclassified H-034 (bonds tested; call-permit out of scope), H-035 (read-only; no run log), H-036 (read-only) in the active research log.
+- Reclassified legacy leads during migration; target-specific details live in the target archive, not in this repository.
 - No new gate, no per-action log, no quota.
 
 ## v2.0.1 — 2026-12-09

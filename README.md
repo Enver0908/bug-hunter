@@ -37,6 +37,12 @@ Everything else is noise.
 
 The model does not grade itself. The test and the independent validator decide.
 
+## System vs target
+
+This repository is the **mechanism**. It contains no campaign instance and no target IDs.
+
+A **target workspace** creates `CAMPAIGN.md`, `LEAD.md`, `LEDGER.tsv`, and `RUN/` from the templates. Changing the hunting area changes only the target instance; the system files stay unchanged.
+
 ## Three hard limits
 
 These are the only hard runtime constraints. They do not change.
@@ -49,7 +55,7 @@ These are the only hard runtime constraints. They do not change.
 
 ## Campaign
 
-A campaign is a narrow area, e.g. Stableswap, EVM fee, OTC settlements. It may take days or weeks.
+A campaign is a narrow area, for example a pallet, an EVM boundary, or a settlement flow. It may take days or weeks.
 
 `CAMPAIGN.md` contains:
 
@@ -167,7 +173,7 @@ It records the rationale in one line. The human may veto. The model’s choice i
 ## `hunt-check.ps1`
 
 ```powershell
-.\ARACLAR\hunt-check.ps1 -Check scope -TargetRoot . -Path "pallets/stableswap/src/lib.rs"
+.\ARACLAR\hunt-check.ps1 -Check scope -TargetRoot . -Path "<path/to/target.rs>"
 .\ARACLAR\hunt-check.ps1 -Check mainnet -TargetRoot . -Command "cargo test"
 .\ARACLAR\hunt-check.ps1 -Check approval -TargetRoot . -Report "REPORT.md"
 ```

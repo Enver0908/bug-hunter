@@ -1,6 +1,6 @@
 # LEAD — <lead id>
 
-> One page. One active lead. No narrative beyond the fields.
+> Target instance only. The system repository ships this as a blank template.
 
 **Campaign:**
 **Lead ID:**

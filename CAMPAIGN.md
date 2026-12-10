@@ -1,6 +1,6 @@
 # CAMPAIGN — <area>
 
-> One page. The campaign is the hunting ground, not the lead. It may last days or weeks.
+> Target instance only. The system repository ships this as a blank template; never put a live campaign in the system repo.
 
 **Status:** ACTIVE | SATURATED | PAUSED | CLOSED
 
