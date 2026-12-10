@@ -1,177 +1,225 @@
-# PUSULA HUNT — Evidence-Driven Bug Hunting
+# PUSULA HUNT v3 — Campaign + Lead
 
-PUSULA HUNT is a minimal protocol for authorized bug bounty research. It treats **finding a bug** as the unit of work and **documentation** as exhaust, not as the product.
+PUSULA HUNT is a minimal, evidence-driven hunting protocol for authorized bug bounty research. It is built for long, deep campaigns: a **campaign** is a narrow area; a **lead** is one specific, testable suspicion inside it.
 
-It exists because a research system can quietly turn into a documentation system: gates get recorded, reports get polished, and the actual attack surface stops being tested. HUNT removes that layer.
+The principles are unchanged. The operating unit is smaller.
 
-## Why a minimal protocol
+## What changed from v2
 
-Three failure modes are common in long security research:
+v2 used a single one-page `HUNT.md` and a four-column experiment log. That worked for short tests, but it rewarded coverage and test volume. v3 separates:
 
-- **Coverage is mistaken for safety.** Reading a code path does not prove it is safe.
-- **Documentation becomes the work.** A growing ledger feels productive while no new test is run.
-- **Early closure is rewarded.** “No bugs found” is easier to write than “here is the next untested assumption.”
+- **Campaign** — the area you chose (may last days or weeks).
+- **Lead** — one concrete attack thesis, worked to a state transition.
+- **Ledger** — one line per lead, not a narrative.
+- **Run** — executable PoC/test and log.
 
-HUNT addresses these with one experiment loop, three hard limits, and a small quality filter. It deliberately does not ship a compliance suite, a state machine, or a per-action audit trail.
+No time limit. No 178-row ledger. No “largest scanned” conclusion.
 
 ## Core loop
 
-```
-scope → serious hypothesis → runnable test → result → next serious hypothesis
+```text
+campaign → open leads → model selects one ACTIVE lead → attack thesis → code/test
+        → external validation → status → next lead or campaign saturation
 ```
 
-A **finding** is: scope ID + runnable PoC + quantified impact.  
-A **killed hypothesis** is: one line + test result.  
-Everything else is optional.
+A finding is: scope ID + runnable PoC + quantified impact.  
+A killed lead is: one line + kill note.  
+Everything else is noise.
+
+## Roles
+
+| Role | Responsibility |
+|---|---|
+| **Human** | Chooses the campaign, scope, risk appetite, and stop/continue. May veto a lead. |
+| **Model** | Generates leads, selects the single `ACTIVE` lead, writes the attack thesis, writes/runs the PoC, updates status. |
+| **Killer** | Separate context: tries to kill the lead before investment. |
+| **Triager** | At candidate/finding: scope, impact, severity, novelty. |
+
+The model does not grade itself. The test and the independent validator decide.
 
 ## Three hard limits
 
-These are checked in seconds, before the action. They are the only hard runtime constraints.
+These are the only hard runtime constraints. They do not change.
 
 | Limit | Rule | Check |
 |---|---|---|
-| Scope | No target code without a `KAPSAM.md` ID. | `hunt-check.ps1 -Check scope -Path <path>` |
+| Scope | No target code without a `KAPSAM.md` ID. Reading included. | `hunt-check.ps1 -Check scope -Path <path>` |
 | Mainnet | No mainnet writes, transactions, or signing. | `hunt-check.ps1 -Check mainnet -Command <command>` |
 | Human approval | No submission or disclosure without a recorded approval. | `hunt-check.ps1 -Check approval` |
 
-If a check is closed, the action does not happen. The agent may only produce the evidence needed to open it.
+## Campaign
 
-## Four stage checks
+A campaign is a narrow area, e.g. Stableswap, EVM fee, OTC settlements. It may take days or weeks.
 
-These apply **only at candidate or closure time**, not on every action.
+`CAMPAIGN.md` contains:
 
-1. **Candidate:** known-issue check + independent falsification + triage + runnable PoC before calling anything a “finding”.
-2. **Independent roles:** Adversary and Triager in separate contexts, with `CONTEXT_ID`, `PROMPT_HASH`, and a verdict.
-3. **Closure:** no “done” or “full scan” while an open question or an unexamined component remains.
-4. **Successor:** a killed or parked hypothesis needs a successor, or a written reason why none exists.
+- scope IDs,
+- actors, assets, invariants, trust boundaries,
+- the lead queue,
+- saturation criteria,
+- human decisions.
 
-## One repeat check
+A campaign ends only at **local saturation**:
 
-Do not return to the same area with the same lens. Every return needs a new lens, a new question, or a code diff, plus an expected information delta. If none exists, write a “what did I miss?” hypothesis first.
+1. In-scope entry points and trust boundaries are modeled.
+2. Three lenses tried: state/order, actor/permission, value/composition.
+3. No `OPEN` lead remains.
+4. A generation block is written: generators, three candidates, why none passed.
+5. The human confirms.
 
-## Local saturation vs global exhaustion
+That is not “scope exhausted”. Global exhaustion does not exist.
 
-There is a legitimate intermediate state: **local saturation**. A specific area, under a specific lens, may have no serious hypothesis left. That is allowed. The required output is a new area or lens plus a next test.
+## Lead
 
-There is no legitimate **global exhaustion** state. “The whole scope is done” is not a result. The working sheet has a mandatory **Next test** field; a session cannot end with it empty.
+A lead is a **specific, testable suspicion**, not a file, area, question, or task.
 
-When no serious hypothesis exists anywhere, the agent writes a **generation block**: generators tried, three candidates, why none passed the five tests, and a human decision. That is a handoff, not completion; the default is to continue with the first candidate.
+A lead is valid only with:
 
-## Evidence labels
+1. scope ID + path,
+2. safety claim (“X is safe because G”),
+3. violated invariant,
+4. attacker capability (unprivileged or explicitly privileged),
+5. guard + bypass (which check, which line, why it fails),
+6. sequence (S1 → S2 → S3),
+7. value flow (who gains/loses, how much),
+8. alternatives + a discriminating test,
+9. an executable experiment,
+10. a status and a next step.
 
-Every row in `DENEYLER.md` ends in one of:
+If guard or sequence is missing, the row is `COVERAGE`, not `KILL`.
 
-- `TESTED` — a command was run; the test column points to a `run.log` with command and exit code.
-- `READ-ONLY` — code was read; no command was run. It cannot support “no candidate” or “scope exhausted”.
-- `KILL` / `PARK` — hypothesis status after a test.
+## Status
 
-The legacy observation label is retired because it hid the difference between reading and testing.
+```text
+OPEN → ACTIVE → KILLED
+                PARKED
+                KNOWN
+                PRIVILEGED
+                FINDING
+                COVERAGE
+```
 
-## What makes a hypothesis serious
+| Status | Meaning |
+|---|---|
+| `OPEN` | Testable, queued. |
+| `ACTIVE` | The one lead currently being worked. |
+| `KILLED` | A test killed it; kill note required. |
+| `PARKED` | Waiting for data/scope/human; trigger required. |
+| `KNOWN` | Known/duplicate; source required. |
+| `PRIVILEGED` | Requires privileged precondition; not a user attack. |
+| `FINDING` | PoC + impact + scope validated. |
+| `COVERAGE` | Code read; no test; not a kill. |
 
-A hypothesis is accepted only if it has all five:
-
-1. **Mechanism** — which code path, state, and order produce the wrong behavior?
-2. **Falsifier** — which test would definitely kill it?
-3. **Impact** — if true, which asset or decision is affected, and by how much?
-4. **Novelty** — does it bring a new lens, question, or diff, or is it a repeat?
-5. **Actionability** — is there a test that can be run now?
-
-No quota. Do not create hypotheses to fill a quota. A “hypothesis” that fails any of the five is a note, not a hypothesis.
-
-## Stopping
-
-The only valid endings are:
-
-- a validated finding,
-- a hypothesis killed by a test,
-- a human “stop”.
-
-“Scope exhausted”, “full scan”, “no bugs here”, and “hypotheses finished” are **violations**, not conclusions. If no serious hypothesis can be produced, the agent writes a **generation block**: which generators it tried, which candidates it produced, and why none passed the five tests. That is a blocked state, not completion. It requires human review. The default is to continue.
-
-Research may take days. Time alone is not a reason to close.
+Only one `ACTIVE` lead per campaign. `KILLED` cannot be reopened without new evidence and human approval. `KNOWN`, `PRIVILEGED`, and `COVERAGE` can never be the next test.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `ILKELER.md` | 30 principles, G0, values, patience, five user rules, repetition rule. |
-| `MERCEKLER.md` | 12 attack lenses with mechanism, precondition, impact, and falsifier. |
-| `HUNT.md` | One-page working sheet: scope, current hypothesis, mandatory next test, result, local saturation. |
-| `DENEYLER.md` | Four-column experiment log: # / hypothesis / test / result; `TESTED` vs `READ-ONLY`. |
-| `SABLONLAR/` | English templates for `HUNT.md` and `DENEYLER.md`. |
-| `ROLLER/` | Adversary and Triager prompts, used only at candidate time. |
-| `ARACLAR/hunt-check.ps1` | The three hard-limit checks. No logs. |
+| `ILKELER.md` | 30 principles, G0, values, patience, five user rules, repetition rule. Unchanged. |
+| `MERCEKLER.md` | 12 attack lenses with mechanisms and falsifiers. |
+| `CAMPAIGN.md` | One-page campaign: scope, model, lead queue, saturation. |
+| `LEAD.md` | One-page active lead: attack thesis, experiment, result, next. |
+| `LEDGER.tsv` | One line per lead: id, campaign, status, lead, guard, sequence, value, evidence, next, note, updated. |
+| `RUN/` | PoC, test, `run.log`, one-line README. |
+| `SABLONLAR/` | Templates for campaign, lead, ledger. |
+| `ROLLER/` | Killer and Triager prompts. |
+| `ARACLAR/hunt-check.ps1` | Three hard-limit checks. No logs. |
+| `ARACLAR/ledger-check.ps1` | Optional schema/status integrity check. No logs. |
 
-Target-specific files — `KAPSAM.md`, `MODEL.md`, `KANIT/`, `target/` — are created in the target workspace, not in this repository.
-
-> **Naming note:** file and folder names are stable identifiers carried over from the original system. Their contents in this repository are English.
+Target-specific `KAPSAM.md`, `MODEL.md`, `CAMPAIGN.md`, `LEAD.md`, `RUN/`, and `target/` stay in the target workspace, not in this repository.
 
 ## Quick start
 
-1. Copy `HUNT.md` and `DENEYLER.md` into a target folder.
-2. Create `KAPSAM.md` with the program's frozen scope and session-scope IDs.
-3. Create `MODEL.md` with actors, value flows, trust boundaries, invariants, and entry points.
-4. Read `ILKELER.md` and `MERCEKLER.md`.
-5. Pick one serious hypothesis; write mechanism, falsifier, impact, new lens, and test.
-6. Run the test. Update `HUNT.md` and add one row to `DENEYLER.md`.
-7. Repeat. Keep documentation under 10% of the session.
+1. Copy `CAMPAIGN.md`, `LEAD.md`, `LEDGER.tsv`, and `RUN/` into the target workspace.
+2. Fill `KAPSAM.md` with the program’s frozen scope and session IDs.
+3. Fill `MODEL.md` with actors, value flows, invariants, trust boundaries, entry points.
+4. Fill `CAMPAIGN.md` with the area and the initial lead queue.
+5. Let the model select one `OPEN` lead as `ACTIVE`; it writes a one-line rationale.
+6. Write the attack thesis in `LEAD.md`.
+7. Write and run the PoC/test; put the log in `RUN/<id>/run.log`.
+8. Run the killer; update `LEDGER.tsv` and `LEAD.md`.
+9. Continue until the lead reaches a state; then select the next lead.
+10. When the campaign is saturated, write the generation block and ask the human.
 
-> **Goal mode:** if you run HUNT inside an agent goal mode, set the objective to the loop — “run the next test, then the next” — not “find a bug”. Only a human stop ends the goal. A generation block is a handoff, not goal completion.
+## No time limit
+
+A lead may take hours or days. A campaign may take weeks. There is no 90-minute timer.
+
+- Work in 3–4 hour deep blocks; extend if the work is flowing.
+- At the end of the day, a 10-minute checkpoint: “Is this still the highest-value lead? What changed?”
+- At the end of the week, a campaign review: “Is this still the right area? Is the queue still valid?”
+- A session can end; `LEAD.md` preserves the state and the next test.
+
+## How the model selects the active lead
+
+The model chooses from `OPEN` leads using:
+
+1. in-scope and scope-ID’d,
+2. explicit attacker capability,
+3. complete attack thesis (guard + bypass + sequence + value),
+4. testable now,
+5. expected value: impact × probability × novelty / cost,
+6. not `KILLED`, `KNOWN`, `PRIVILEGED`, or `COVERAGE`.
+
+It records the rationale in one line. The human may veto. The model’s choice is autonomous by default, auditable by the ledger.
 
 ## `hunt-check.ps1`
 
 ```powershell
-# Scope
 .\ARACLAR\hunt-check.ps1 -Check scope -TargetRoot . -Path "pallets/stableswap/src/lib.rs"
-
-# Mainnet
 .\ARACLAR\hunt-check.ps1 -Check mainnet -TargetRoot . -Command "cargo test"
-
-# Human approval
 .\ARACLAR\hunt-check.ps1 -Check approval -TargetRoot . -Report "REPORT.md"
 ```
 
-Output is JSON: `{"check":"scope","status":"open|closed","reasons":[...]}`.  
-Exit codes: `0` open, `1` closed. There is no log file and no state block.
+Output is JSON; exit `0` open, `1` closed. No log file.
+
+## `ledger-check.ps1`
+
+Optional, five seconds, no logs:
+
+```powershell
+.\ARACLAR\ledger-check.ps1 -TargetRoot .
+```
+
+It checks the ledger schema, statuses, one `ACTIVE`, `LEAD.md` consistency, `KILLED` notes, `FINDING` evidence, and forbidden `next` values.
 
 ## Metrics
 
-Measure outcomes, not process compliance:
+Measure hunting, not compliance:
 
 | Measure | Do not measure |
 |---|---|
-| New tests run | Gates passed |
-| New code paths exercised | Pages of documentation |
-| Serious hypotheses | Number of claims or decisions |
-| Working PoCs | “Compliance” percentage |
-| Hypotheses reaching L2/L3 | Audit reports |
-| Confirmed findings | “Full scan” claims |
+| Positive PoC attempts per lead | Tests run |
+| Guard bypass written | KILL count |
+| Confirmed findings | Filled Next field |
+| Triage accuracy (OPEN/KILLED/KNOWN/PRIVILEGED) | Documentation pages |
+| Repeat rate | “Coverage” claims |
+| Campaign cycle time | Gate passes |
 | Documentation percentage (cost) | |
 
 ## What is intentionally absent
 
-- No `DEFTER`, no `STATE`, no per-action gate log.
+- No `DENEYLER.md` narrative.
+- No `HUNT.md` coverage summary.
+- No 90-minute timer.
+- No per-action gate log.
 - No 45-test compliance suite.
-- No audit-report layer.
-- No “coverage exhausted” or “no bugs” conclusion.
+- No “scope exhausted” conclusion.
 - No automatic submission.
 - No mainnet testing.
 
 ## Versioning
 
-- **v2.0.2** — local saturation vs global exhaustion; mandatory next test; `TESTED`/`READ-ONLY` evidence labels; H-034/H-035/H-036 reclassified; goal-mode note.
-- **v2.0.1** — full English documentation pass; no functional change to the protocol.
-- **v2.0.0** — HUNT: minimal hunting system. This is the current `main`.
-- **v1.1.0** — the previous rule/gate system, preserved as a tag for reference and rollback.
-
-The v1.1.0 tag contains the old `SISTEM/` tree. It is not the recommended workflow. See `CHANGELOG.md` for details.
+- **v3.0.0** — Campaign + Lead + Ledger + Run.
+- **v2.0.2** — previous one-page HUNT system, preserved as a tag.
+- **v1.1.0** — older rule/gate system, preserved as a tag.
 
 ## Limitations
 
-- HUNT is a protocol, not a sandbox. The three hard limits are enforced by the checker and by the human; they are not a kernel-level security boundary.
-- Evidence quality still depends on the PoC and on independent review.
-- The system is optimized for depth-first research, not for high-volume triage.
+- HUNT is a protocol, not a sandbox. The hard limits are enforced by the checker and the human.
+- Evidence quality depends on the PoC and independent review.
+- It is optimized for depth-first research, not high-volume triage.
 - It does not replace platform rules, scope, or human judgment.
 
 ## License

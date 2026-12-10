@@ -1,6 +1,6 @@
 # PUSULA — Principles
 
-> This file is the system's **why**. The operational **how** lives in `HUNT.md`. In a conflict, this file wins; platform rules and scope win over both.
+> This file is the system's **why**. The operational **how** lives in `CAMPAIGN.md` and `LEAD.md`. In a conflict, this file wins; platform rules and scope win over both.
 
 ## G0 — Overriding value
 
@@ -112,5 +112,5 @@ The correct form is: “Local saturation in <area/lens>; next test: <path + ID>,
 3. Human approval and safety boundaries
 4. Evidence standard
 5. The principles in this file
-6. `HUNT.md` operations
+6. `CAMPAIGN.md` / `LEAD.md` operations
 7. Tools and metrics

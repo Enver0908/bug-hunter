@@ -2,6 +2,21 @@
 
 All notable changes to PUSULA HUNT are recorded here.
 
+## v3.0.0 — 2026-12-10
+
+**Campaign + Lead: depth without the ledger.**
+
+- Replaced `HUNT.md` with `CAMPAIGN.md` (narrow area) and `LEAD.md` (one active, testable suspicion).
+- Replaced the four-column `DENEYLER.md` with `LEDGER.tsv`: one line per lead, no narrative.
+- Added `RUN/<id>/` for the PoC, test, and `run.log`.
+- Added status machine: `OPEN`, `ACTIVE`, `KILLED`, `PARKED`, `KNOWN`, `PRIVILEGED`, `FINDING`, `COVERAGE`.
+- Removed the 90-minute per-lead rule. A lead ends on a state transition; a campaign may last weeks.
+- Human chooses the campaign; the model selects the `ACTIVE` lead and records a one-line rationale; the human may veto.
+- Killer at lead stage; Triager at candidate/finding.
+- Added optional `ARACLAR/ledger-check.ps1` for schema/status integrity.
+- Kept `ILKELER.md`, `MERCEKLER.md`, `hunt-check.ps1`, the 30 principles, five user rules, three hard limits, four stage checks, five hypothesis tests, no quota, no “scope exhausted”, and the documentation budget.
+- Added templates for campaign, lead, and ledger.
+
 ## v2.0.2 — 2026-12-10
 
 **Closure discipline and evidence integrity.**

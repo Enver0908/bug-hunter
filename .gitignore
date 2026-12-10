@@ -6,6 +6,8 @@
 
 # Active target workspaces (system repo contains templates only)
 HUNT/
+RUN/
+KANIT/
 ARSIV/
 
 # Archives
