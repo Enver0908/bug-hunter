@@ -23,7 +23,7 @@ function Closed-Result([string]$reason) {
 try {
     $root = (Resolve-Path $TargetRoot).Path
     $kapsamPath = Join-Path $root 'KAPSAM.md'
-    $huntPath = Join-Path $root 'HUNT.md'
+    $leadPath = Join-Path $root 'LEAD.md'
 
     switch ($Check) {
         'scope' {
@@ -81,7 +81,7 @@ try {
 
         'approval' {
             $approval = $false
-            $candidates = @($huntPath)
+            $candidates = @($leadPath)
             if ($Report) { $candidates += (Join-Path $root $Report) }
             foreach ($f in $candidates) {
                 if (-not (Test-Path $f)) { continue }
