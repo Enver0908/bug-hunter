@@ -2,6 +2,14 @@
 
 All notable changes to PUSULA HUNT are recorded here.
 
+## v3.0.1 — 2026-12-10
+
+**Target bootstrap.**
+
+- Added `ARACLAR/new-target.ps1`: creates a clean target workspace from templates, refuses non-empty paths, and never writes into the system repository.
+- Added `SABLONLAR/KAPSAM.md` and `SABLONLAR/MODEL.md`.
+- Documented target bootstrap in `README.md`.
+
 ## v3.0.0 — 2026-12-10
 
 **Campaign + Lead: depth without the ledger.**

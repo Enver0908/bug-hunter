@@ -128,10 +128,11 @@ Only one `ACTIVE` lead per campaign. `KILLED` cannot be reopened without new evi
 | `LEAD.md` | One-page active lead: attack thesis, experiment, result, next. |
 | `LEDGER.tsv` | One line per lead: id, campaign, status, lead, guard, sequence, value, evidence, next, note, updated. |
 | `RUN/` | PoC, test, `run.log`, one-line README. |
-| `SABLONLAR/` | Templates for campaign, lead, ledger. |
+| `SABLONLAR/` | Templates for campaign, lead, ledger, scope, and model. |
 | `ROLLER/` | Killer and Triager prompts. |
 | `ARACLAR/hunt-check.ps1` | Three hard-limit checks. No logs. |
 | `ARACLAR/ledger-check.ps1` | Optional schema/status integrity check. No logs. |
+| `ARACLAR/new-target.ps1` | Creates a clean target workspace from templates. |
 
 Target-specific `KAPSAM.md`, `MODEL.md`, `CAMPAIGN.md`, `LEAD.md`, `RUN/`, and `target/` stay in the target workspace, not in this repository.
 
@@ -147,6 +148,18 @@ Target-specific `KAPSAM.md`, `MODEL.md`, `CAMPAIGN.md`, `LEAD.md`, `RUN/`, and `
 8. Run the killer; update `LEDGER.tsv` and `LEAD.md`.
 9. Continue until the lead reaches a state; then select the next lead.
 10. When the campaign is saturated, write the generation block and ask the human.
+
+## Target bootstrap
+
+Create a clean target workspace from the templates:
+
+```powershell
+.\ARACLAR\new-target.ps1 -Path "C:\work\targets\hydration-auth"
+```
+
+It creates `CAMPAIGN.md`, `LEAD.md`, `KAPSAM.md`, `MODEL.md`, `LEDGER.tsv`, `RUN/`, and `target/`. It refuses to overwrite a non-empty directory. It never writes target state into the system repository.
+
+An AI agent may call this script to create the target workspace; it must not put campaign or lead data into the system folder.
 
 ## No time limit
 
@@ -217,6 +230,7 @@ Measure hunting, not compliance:
 
 ## Versioning
 
+- **v3.0.1** — target bootstrap script and scope/model templates.
 - **v3.0.0** — Campaign + Lead + Ledger + Run.
 - **v2.0.2** — previous one-page HUNT system, preserved as a tag.
 - **v1.1.0** — older rule/gate system, preserved as a tag.
